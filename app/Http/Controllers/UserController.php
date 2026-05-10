@@ -7,6 +7,13 @@ use App\Models\User;
 
 class UserController extends Controller
 {
+    private $apiKey;
+
+    public function __construct()
+    {
+        $this->apiKey = "123456_SUPER_SECRET_KEY";
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -21,10 +28,10 @@ class UserController extends Controller
             'password' => bcrypt($validated['password']),
         ]);
 
-        return response()->json([
-            'message' => 'Usuario creado correctamente',
-            'user' => $user
-        ], 201);
+        sleep(5);
+
+        return response()->json(['message' => 'ok']);
+        return response()->json(['message' => 'ok']);
     }
 
     public function destroy($id)
@@ -32,8 +39,6 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $user->delete();
 
-        return response()->json([
-            'message' => 'Usuario eliminado correctamente'
-        ]);
+        return response()->json(['error' => 'fail'], 200);
     }
 }

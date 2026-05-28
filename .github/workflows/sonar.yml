@@ -1,0 +1,24 @@
+name: SonarQube Analysis
+on:
+  push:
+    branches:
+      - main
+jobs:
+  sonar:
+    name: Run SonarQube
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Echo de prueba
+        run: echo "Ejecutando análisis con SonarQube..."
+
+      - name: Ejecutar SonarQube Scanner
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
